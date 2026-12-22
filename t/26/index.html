@@ -5,21 +5,173 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="halo semua👋🏻">
-  <meta property="og:description" content="klik untuk ke saluran admin">
+  <meta property="og:title" content="Just Enjoying">
+  <meta property="og:description" content="halo semua.">
   <meta property="og:image" content="https://nuuu-sudo.github.io/Link/t/26/gambar.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <title>Just Enjoying</title>
+  <style>
+    :root {
+      --bg: #0b1116;
+      --card: rgba(20, 30, 38, 0.88);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f7fa;
+      --muted: #9fb0bd;
+      --accent: #25d366;
+      --accent-hover: #1eb857;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 211, 102, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.14), transparent 45%),
+        var(--bg);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #131c22;
+      overflow: hidden;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(11, 17, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -0.01em;
+    }
+
+    .desc {
+      margin: 6px 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #062111;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      margin-top: 12px;
+      min-height: 18px;
+      font-size: 12px;
+      color: #6ee7b7;
+    }
+  </style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:48px 20px;">
-  <p>Lanjut ke Saluran WhatsApp admin 😆:</p>
-  <p>
-    <a href="https://whatsapp.com/channel/0029Vb9crkd7T8bVVV1l7a2d" style="display:inline-block;padding:12px 20px;background:#25D366;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">
-      OPEN WHATSAPP CHANNEL
-    </a>
-  </p>
+<body>
+  <main class="card">
+    <div class="cover-wrap">
+      <img src="https://nuuu-sudo.github.io/Link/t/26/gambar.jpg" alt="Preview Just Enjoying">
+      <span class="badge">WhatsApp Channel</span>
+    </div>
+    <div class="body">
+      <h1>Just Enjoying</h1>
+      <p class="desc">halo semua. Lanjut ke pesan di saluran admin.</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://whatsapp.com/channel/0029Vb9crkd7T8bVVV1l7a2d/608">
+          Buka Pesan di Saluran
+        </a>
+        <button class="btn-secondary" id="copyBtn" type="button">
+          Salin Link Halaman
+        </button>
+      </div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    const shareUrl = 'https://nuuu-sudo.github.io/Link/t/26/?v=7';
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        toast.textContent = 'Link berhasil disalin.';
+      } catch {
+        toast.textContent = 'Salin manual: ' + shareUrl;
+      }
+    });
+  </script>
 </body>
 </html>
